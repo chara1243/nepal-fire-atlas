@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nepal Fire Atlas</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <a href="#seasons">Seasons</a><a href="#map">Map</a><a href="#parks">Protected areas</a><a href="#climate">Climate</a><a href="#images">Images</a>
+  <span id="themes"><button data-t="ember">Ember</button><button data-t="forest">Forest</button><button data-t="night">Night</button></span>
+</nav>
+<header>
+  <h1>Nepal burns in April</h1>
+  <p>A satellite record of active fires across Nepal, 2012 to 2025, from MODIS.</p>
+  <div id="stats"></div>
+</header>
+<main>
+<section id="seasons">
+  <h2>When fires happen</h2>
+  <p>Detections climb in March, peak in April and fall away with the monsoon. March to May holds about 86% of the yearly average.</p>
+  <div class="box"><canvas id="monthly"></canvas></div>
+  <p>The years differ widely. 2016 and 2021 stand well above the rest.</p>
+  <div class="box"><canvas id="annual"></canvas></div>
+</section>
+<section id="map">
+  <h2>Where fires happen</h2>
+  <p>Each dot is a 1 km pixel with fire detected at some time in 2012–2025. This layer combines Terra and Aqua, so its totals are not comparable with the charts.</p>
+  <label>Show places with at least <b id="minv">3</b> fire days <input id="min" type="range" min="1" max="15" value="3"></label>
+  <p id="shown"></p>
+  <div id="leaflet"></div>
+</section>
+<section id="parks">
+  <h2>Protected areas</h2>
+  <p>Switch between total pixel-days and density, which adjusts for area. Names are the codes used in the source file.</p>
+  <select id="metric"><option value="per_1000km2_yr">Per 1,000 km² per year</option><option value="total">Total pixel-days</option></select>
+  <div class="box tall"><canvas id="pa"></canvas></div>
+</section>
+<section id="climate">
+  <h2>Climate and vegetation, 2004–2024</h2>
+  <p>Monthly national series. These are context and do not show what causes fires.</p>
+  <select id="var">
+    <option value="rain">Rainfall</option><option value="lst">Land surface temperature</option><option value="ndvi">NDVI</option>
+    <option value="et">Evapotranspiration</option><option value="gws">Groundwater storage</option>
+  </select>
+  <label><input type="checkbox" id="anom"> Show anomaly</label>
+  <div class="box"><canvas id="env"></canvas></div>
+</section>
+<section id="images">
+  <h2>Images</h2>
+  <div id="gallery"></div>
+</section>
+<section>
+  <h2>About the data</h2>
+  <p>Fire data come from the NASA MODIS daily active fire product (<a href="https://doi.org/10.5067/MODIS/MOD14A1.061">MOD14A1 v6.1</a>; Aqua: MYD14A1), processed in Google Earth Engine. A pixel-day is one 1 km pixel detected burning on one day. It is not a count of separate fires or a burned area.</p>
+  <p>Detections include farmland and other land, not only forest. Cloud, smoke and small or short fires can cause misses.</p>
+</section>
+</main>
+<footer>Built by <a href="https://github.com/chara1243">chara1243</a></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
